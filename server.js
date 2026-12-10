@@ -838,6 +838,57 @@ app.post('/api/admin/add-purchase', async (req, res) => {
     }
 });
 
+// ============================================
+// SYNC: verifica cobranças pendentes na Efí e atualiza o banco
+// ============================================
+app.get('/api/admin/sync', async (req, res) => {
+    try {
+        const senha = req.query.senha || '';
+        if (senha !== ADMIN_PASSWORD) {
+            return res.status(401).json({ success: false, error: 'Senha incorreta' });
+        }
+
+        // Busca todas as pendentes com txid
+        const result = await queryDB(
+            'SELECT id, efi_txid FROM purchases WHERE status = $1 AND efi_txid IS NOT NULL',
+            ['pending']
+        );
+
+        let confirmed = 0;
+        let canceled = 0;
+        let errors = 0;
+
+        for (const row of result.rows) {
+            try {
+                const statusData = await checkEfiStatus(row.efi_txid);
+                const status = statusData.status || 'ATIVA';
+
+                if (status === 'PAGA' || status === 'CONCLUIDA') {
+                    await confirmPurchaseInDB(row.id);
+                    confirmed++;
+                } else if (status === 'EXPIRADA' || status === 'CANCELADA' || status === 'REEMBOLSADA') {
+                    await cancelPurchaseInDB(row.id);
+                    canceled++;
+                }
+            } catch (e) {
+                errors++;
+                console.error('Sync error for', row.id, ':', e.message);
+            }
+        }
+
+        res.json({
+            success: true,
+            message: `Sync concluído: ${confirmed} confirmadas, ${canceled} canceladas, ${errors} erros`,
+            confirmed,
+            canceled,
+            errors
+        });
+    } catch (error) {
+        console.error('Sync error:', error);
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
 // Initialize DB and start server
 initDB().then(() => {
     app.listen(PORT, () => {
