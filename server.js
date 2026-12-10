@@ -729,17 +729,24 @@ app.post('/api/confirm-manual', async (req, res) => {
 app.post('/webhook/efi', async (req, res) => {
     try {
         const event = req.body;
-        // Log COMPLETO da primeira notificacao pra ver o formato real
-        if (!global.__efiWebhookLogged) {
-            global.__efiWebhookLogged = true;
-            console.log('EFI WEBHOOK (payload completo):', JSON.stringify(event));
-        } else {
-            console.log('Efi webhook received:', JSON.stringify(event).substring(0, 200));
-        }
+        console.log('EFI WEBHOOK:', JSON.stringify(event).substring(0, 400));
 
-        // O txid pode vir no topo ou em campos aninhados - procuramos nos lugares provaveis
-        const txid = event.txid || (event.data && event.data.txid) || null;
-        const status = event.status || (event.data && event.data.status) || '';
+        // A Efí manda: { "pix": [{ "txid": "...", "endToEndId": "...", ... }] }
+        // Tambem pode vir em outros formatos - cobrimos todos
+        let txid = null;
+        let status = '';
+
+        if (event.pix && Array.isArray(event.pix) && event.pix.length > 0) {
+            // Formato real da Efí: { pix: [{ txid, endToEndId, ... }] }
+            txid = event.pix[0].txid || null;
+            status = 'CONCLUIDA'; // Se chegou webhook de pix recebido, é pagamento confirmado
+        } else if (event.txid) {
+            txid = event.txid;
+            status = event.status || 'CONCLUIDA';
+        } else if (event.data && event.data.txid) {
+            txid = event.data.txid;
+            status = event.data.status || 'CONCLUIDA';
+        }
 
         if (txid) {
             const row = await queryDB('SELECT id FROM purchases WHERE efi_txid = $1', [txid]);
@@ -752,14 +759,18 @@ app.post('/webhook/efi', async (req, res) => {
                     await cancelPurchaseInDB(purchaseId);
                     console.log('Efi purchase CANCELED via webhook:', purchaseId);
                 }
+            } else {
+                console.log('Efi webhook: txid nao encontrado no banco:', txid);
             }
+        } else {
+            console.log('Efi webhook: sem txid no payload');
         }
 
         // Responder 2xx rapido (a Efi considera 2xx como entrega ok)
         res.json({ success: true });
     } catch (err) {
         console.error('Efi webhook error:', err);
-        res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true }); // Sempre responder 200 pra Efí nao reenviar
     }
 });
 
