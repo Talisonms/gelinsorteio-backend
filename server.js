@@ -350,7 +350,7 @@ app.post('/api/buy', async (req, res) => {
         const b = buyer || {};
         const cpfRaw = b.cpf || buyerCpf || '';
 
-        if (!quantity || quantity < MIN_TICKETS) {
+        if (!quantity || quantity < MIN_TICKETS || quantity > 3300) {
             return res.status(400).json({ success: false, error: 'Minimo ' + MIN_TICKETS + ' bilhete(s)' });
         }
         if (!formatCPF(cpfRaw)) {
