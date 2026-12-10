@@ -1750,8 +1750,8 @@ body {
 
 .qty-card {
     position: relative;
-    background: #0d0d0d;
-    border: 2px solid transparent;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 28px 20px;
     cursor: pointer;
@@ -1761,11 +1761,13 @@ body {
     gap: 8px;
     transition: all 0.25s ease;
     font-family: inherit;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .qty-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     border-color: var(--primary);
+    box-shadow: var(--shadow-glow);
 }
 
 .qty-card.selected {
@@ -1774,12 +1776,13 @@ body {
 }
 
 .qty-card.featured {
-    background: #c8f7c5;
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.02);
 }
 
-.qty-card.featured .qty-card-number,
-.qty-card.featured .qty-card-label {
-    color: #0d0d0d;
+.qty-card.featured:hover {
+    transform: scale(1.02) translateY(-4px);
 }
 
 .qty-card-badge {
@@ -1787,7 +1790,7 @@ body {
     top: -13px;
     left: 50%;
     transform: translateX(-50%);
-    background: #1a9e5c;
+    background: var(--gradient-1);
     color: #fff;
     font-size: 0.72rem;
     font-weight: 700;
@@ -1799,7 +1802,7 @@ body {
 .qty-card-number {
     font-size: 2.2rem;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--text-primary);
     line-height: 1;
 }
 
@@ -1807,23 +1810,24 @@ body {
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 1.5px;
-    color: #ffffff;
+    color: var(--text-secondary);
 }
 
 .qty-control {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #1a1a1a;
-    border: 1px solid #333;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 12px 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .qty-btn {
     background: transparent;
     border: none;
-    color: #ffffff;
+    color: var(--text-primary);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -1834,14 +1838,15 @@ body {
 }
 
 .qty-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 215, 0, 0.15);
+    color: var(--accent);
 }
 
 .qty-input {
     flex: 1;
     background: transparent;
     border: none;
-    color: #ffffff;
+    color: var(--text-primary);
     font-size: 1.3rem;
     font-weight: 700;
     text-align: center;
@@ -1863,7 +1868,7 @@ body {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: #1a9e5c;
+    background: var(--gradient-1);
     border: none;
     border-radius: var(--radius-lg);
     padding: 16px 20px;
@@ -1875,11 +1880,11 @@ body {
 
 .qty-participate:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(26, 158, 92, 0.4);
+    box-shadow: var(--shadow-glow);
 }
 
 .qty-participate-check {
-    color: #ffffff;
+    color: #fff;
     display: flex;
     align-items: center;
 }
@@ -1891,13 +1896,13 @@ body {
 }
 
 .qty-participate-title {
-    color: #ffffff;
+    color: #fff;
     font-size: 1.05rem;
     font-weight: 700;
 }
 
 .qty-participate-price {
-    color: #ffffff;
+    color: #fff;
     font-size: 1.25rem;
     font-weight: 800;
 }
