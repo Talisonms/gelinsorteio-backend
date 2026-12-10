@@ -137,89 +137,41 @@
             <p class="section-subtitle light">Escolha quantos bilhetes quer e pague via Pix.</p>
             
             <div class="purchase-grid">
-                <!-- R$ 1 ÚNICO (AbacatePay) -->
-                <div class="purchase-card" data-quantity="1">
-                    <div class="purchase-header">
-                        <span class="purchase-price">R$ 0,99</span>
-                        <span class="purchase-label">1 bilhete</span>
-                    </div>
-                    <ul class="purchase-features">
-                        <li>✓ 1 número aleatório</li>
-                        <li>✓ Pagamento via Pix</li>
-                        <li>✓ Confirmação instantânea</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="buyTickets(1)">
-                        Comprar 1 bilhete
+                <button class="qty-card" data-quantity="50" onclick="selectQuantity(50)">
+                    <span class="qty-card-number">+50</span>
+                    <span class="qty-card-label">SELECIONAR</span>
+                </button>
+                <button class="qty-card featured" data-quantity="100" onclick="selectQuantity(100)">
+                    <span class="qty-card-badge">Mais popular</span>
+                    <span class="qty-card-number">+100</span>
+                    <span class="qty-card-label">SELECIONAR</span>
+                </button>
+                <button class="qty-card" data-quantity="150" onclick="selectQuantity(150)">
+                    <span class="qty-card-number">+150</span>
+                    <span class="qty-card-label">SELECIONAR</span>
+                </button>
+                <button class="qty-card" data-quantity="250" onclick="selectQuantity(250)">
+                    <span class="qty-card-number">+250</span>
+                    <span class="qty-card-label">SELECIONAR</span>
+                </button>
+                <div class="qty-control">
+                    <button class="qty-btn" onclick="changeQuantity(-1)" aria-label="Diminuir">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <input type="number" id="qtyInput" class="qty-input" value="50" min="1" max="250" oninput="onQtyInput(this.value)">
+                    <button class="qty-btn" onclick="changeQuantity(1)" aria-label="Aumentar">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
                 </div>
-
-                <!-- LOTE 5 (Asaas) -->
-                <div class="purchase-card" data-quantity="5">
-                    <div class="purchase-header">
-                        <span class="purchase-price">R$ 4,95</span>
-                        <span class="purchase-label">5 bilhetes</span>
-                    </div>
-                    <ul class="purchase-features">
-                        <li>✓ 5 números aleatórios</li>
-                        <li>✓ Pagamento via Pix</li>
-                        <li>✓ Confirmação instantânea</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="buyTickets(5)">
-                        Comprar 5 bilhetes
-                    </button>
-                </div>
-
-                <!-- LOTE 10 -->
-                <div class="purchase-card featured" data-quantity="10">
-                    <div class="featured-badge">Mais popular</div>
-                    <div class="purchase-header">
-                        <span class="purchase-price">R$ 9,90</span>
-                        <span class="purchase-label">10 bilhetes</span>
-                    </div>
-                    <ul class="purchase-features">
-                        <li>✓ 10 números aleatórios</li>
-                        <li>✓ 10x mais chances</li>
-                        <li>✓ Pagamento via Pix</li>
-                        <li>✓ Confirmação instantânea</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="buyTickets(10)">
-                        Comprar 10 bilhetes
-                    </button>
-                </div>
-
-                <!-- LOTE 50 -->
-                <div class="purchase-card" data-quantity="50">
-                    <div class="purchase-header">
-                        <span class="purchase-price">R$ 49,50</span>
-                        <span class="purchase-label">50 bilhetes</span>
-                    </div>
-                    <ul class="purchase-features">
-                        <li>✓ 50 números aleatórios</li>
-                        <li>✓ 50x mais chances</li>
-                        <li>✓ Pagamento via Pix</li>
-                        <li>✓ Confirmação instantânea</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="buyTickets(50)">
-                        Comprar 50 bilhetes
-                    </button>
-                </div>
-
-                <!-- LOTE 100 -->
-                <div class="purchase-card" data-quantity="100">
-                    <div class="purchase-header">
-                        <span class="purchase-price">R$ 99,00</span>
-                        <span class="purchase-label">100 bilhetes</span>
-                    </div>
-                    <ul class="purchase-features">
-                        <li>✓ 100 números aleatórios</li>
-                        <li>✓ 100x mais chances</li>
-                        <li>✓ Pagamento via Pix</li>
-                        <li>✓ Confirmação instantânea</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="buyTickets(100)">
-                        Comprar 100 bilhetes
-                    </button>
-                </div>
+                <button class="qty-participate" onclick="buyTickets(getSelectedQuantity())">
+                    <span class="qty-participate-check">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12.5 11 15.5 16 9.5"/></svg>
+                    </span>
+                    <span class="qty-participate-text">
+                        <span class="qty-participate-title">Quero participar</span>
+                        <span class="qty-participate-price" id="qtyTotal">R$ 49,50</span>
+                    </span>
+                </button>
             </div>
 
             <!-- MEUS BILHETES -->
