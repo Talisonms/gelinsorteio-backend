@@ -786,3 +786,59 @@ function showShareToast(message) {
         toast.classList.remove('show');
     }, 3000);
 }
+
+
+// ===== STEPPER: atalhos de quantidade =====
+function getSelectedQuantity() {
+    const input = document.getElementById('qtyInput');
+    if (!input) return 50;
+    let v = parseInt(input.value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 250) v = 250;
+    return v;
+}
+
+function formatBRL(v) {
+    return 'R$ ' + v.toFixed(2).replace('.', ',');
+}
+
+function updateQtyTotal() {
+    const q = getSelectedQuantity();
+    const total = q * CONFIG.TICKET_PRICE;
+    const el = document.getElementById('qtyTotal');
+    if (el) el.textContent = formatBRL(total);
+}
+
+function selectQuantity(q) {
+    const input = document.getElementById('qtyInput');
+    if (input) input.value = q;
+    document.querySelectorAll('.qty-card').forEach(c => {
+        c.classList.toggle('selected', parseInt(c.dataset.quantity, 10) === q);
+    });
+    updateQtyTotal();
+}
+
+function changeQuantity(delta) {
+    const input = document.getElementById('qtyInput');
+    if (!input) return;
+    let v = parseInt(input.value, 10);
+    if (isNaN(v)) v = 50;
+    v += delta;
+    if (v < 1) v = 1;
+    if (v > 250) v = 250;
+    input.value = v;
+    document.querySelectorAll('.qty-card').forEach(c => {
+        c.classList.remove('selected');
+    });
+    updateQtyTotal();
+}
+
+function onQtyInput(val) {
+    let v = parseInt(val, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 250) v = 250;
+    updateQtyTotal();
+}
+
+// Inicializa o total ao carregar a pagina
+document.addEventListener('DOMContentLoaded', updateQtyTotal);
