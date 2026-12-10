@@ -811,9 +811,13 @@ function updateQtyTotal() {
 
 function selectQuantity(q) {
     const input = document.getElementById('qtyInput');
-    if (input) input.value = q;
+    let current = input ? parseInt(input.value, 10) : 0;
+    if (isNaN(current) || current < 5) current = 0;
+    let v = current + q;
+    if (v > 250) v = 250;
+    if (input) input.value = v;
     document.querySelectorAll('.qty-card').forEach(c => {
-        c.classList.toggle('selected', parseInt(c.dataset.quantity, 10) === q);
+        c.classList.remove('selected');
     });
     updateQtyTotal();
 }
