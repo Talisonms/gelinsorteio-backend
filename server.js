@@ -198,7 +198,7 @@ app.use(express.json());
 
 const TOTAL_TICKETS = 20000;
 const TICKET_PRICE = 0.99;
-const MIN_TICKETS = 1; // AbacatePay permite valores pequenos
+const MIN_TICKETS = 5; // AbacatePay permite valores pequenos
 
 function formatCPF(cpf) {
     return String(cpf || '').replace(/\D/g, '');
