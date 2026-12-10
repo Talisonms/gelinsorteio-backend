@@ -10,7 +10,7 @@ const CONFIG = {
     TOTAL_TICKETS: 20000,
     
     // Preo por bilhete (R$)
-    TICKET_PRICE: 1,
+    TICKET_PRICE: 0.99,
     
     // NOME da campanha
     CAMPAIGN_NAME: 'Gelin Sorteio',
