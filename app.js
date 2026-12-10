@@ -793,7 +793,7 @@ function getSelectedQuantity() {
     const input = document.getElementById('qtyInput');
     if (!input) return 50;
     let v = parseInt(input.value, 10);
-    if (isNaN(v) || v < 1) v = 1;
+    if (isNaN(v) || v < 5) v = 5;
     if (v > 250) v = 250;
     return v;
 }
@@ -824,7 +824,7 @@ function changeQuantity(delta) {
     let v = parseInt(input.value, 10);
     if (isNaN(v)) v = 50;
     v += delta;
-    if (v < 1) v = 1;
+    if (v < 5) v = 5;
     if (v > 250) v = 250;
     input.value = v;
     document.querySelectorAll('.qty-card').forEach(c => {
@@ -835,7 +835,7 @@ function changeQuantity(delta) {
 
 function onQtyInput(val) {
     let v = parseInt(val, 10);
-    if (isNaN(v) || v < 1) v = 1;
+    if (isNaN(v) || v < 5) v = 5;
     if (v > 250) v = 250;
     updateQtyTotal();
 }
