@@ -794,6 +794,7 @@ function getSelectedQuantity() {
     if (!input) return 50;
     let v = parseInt(input.value, 10);
     if (isNaN(v) || v < 5) v = 5;
+    if (v > 3300) v = 3300;
     return v;
 }
 
@@ -813,6 +814,7 @@ function selectQuantity(q) {
     let current = input ? parseInt(input.value, 10) : 0;
     if (isNaN(current) || current < 5) current = 0;
     let v = current + q;
+    if (v > 3300) v = 3300;
     if (input) input.value = v;
     document.querySelectorAll('.qty-card').forEach(c => {
         c.classList.remove('selected');
@@ -827,6 +829,7 @@ function changeQuantity(delta) {
     if (isNaN(v)) v = 50;
     v += delta;
     if (v < 5) v = 5;
+    if (v > 3300) v = 3300;
     input.value = v;
     document.querySelectorAll('.qty-card').forEach(c => {
         c.classList.remove('selected');
@@ -837,6 +840,7 @@ function changeQuantity(delta) {
 function onQtyInput(val) {
     let v = parseInt(val, 10);
     if (isNaN(v) || v < 5) v = 5;
+    if (v > 3300) v = 3300;
     updateQtyTotal();
 }
 
