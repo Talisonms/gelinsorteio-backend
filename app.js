@@ -168,6 +168,12 @@ async function updateProgressUI() {
     if (totalVendidoEl) {
         totalVendidoEl.textContent = totalVendido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
+    const moneyBarFill = document.getElementById('moneyBarFill');
+    if (moneyBarFill) {
+        const meta = 20000 * 0.99;
+        const pct = Math.min(100, (totalVendido / meta) * 100);
+        moneyBarFill.style.width = pct + '%';
+    }
     
     // Se chegou a 100%, mostrar mensagem especial
     if (percent >= 100) {
