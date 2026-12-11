@@ -204,7 +204,6 @@
                     <tr>
                         <th>Comprador</th>
                         <th>CPF</th>
-                        <th>Telefone</th>
                         <th>Qtd</th>
                         <th>Nº dos bilhetes</th>
                         <th>Valor</th>
@@ -215,7 +214,7 @@
                 </thead>
                 <tbody id="buyersTable">
                     <tr>
-                        <td colspan="9" class="admin-empty">Carregando...</td>
+                        <td colspan="8" class="admin-empty">Carregando...</td>
                     </tr>
                 </tbody>
             </table>
@@ -268,7 +267,7 @@
             document.getElementById('statTotal').textContent = allBuyers.length;
 
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="9" class="admin-empty">Nenhum comprador encontrado</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">Nenhum comprador encontrado</td></tr>';
                 return;
             }
 
@@ -282,7 +281,6 @@
                 return '<tr>' +
                     '<td>' + (b.name || '-') + '</td>' +
                     '<td>' + (b.cpf || '-') + '</td>' +
-                    '<td>' + (b.phone || '-') + '</td>' +
                     '<td>' + b.quantity + '</td>' +
                     '<td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="' + tickets + '">' + tickets + '</td>' +
                     '<td>' + valor + '</td>' +
