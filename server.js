@@ -343,13 +343,15 @@ app.get('/api/stats', async (req, res) => {
         const pendingSet = await getPendingTickets();
         // Contar apenas confirmados (vendidos) pra barra de progresso
         const totalConfirmed = soldSet.size;
+        const totalVendido = totalConfirmed * TICKET_PRICE;
         res.json({
             success: true,
             totalTickets: TOTAL_TICKETS,
             sold: totalConfirmed,  // Apenas confirmados
             available: TOTAL_TICKETS - totalConfirmed,
             pendingCount: pendingSet.size,
-            percentage: Math.round((totalConfirmed / TOTAL_TICKETS) * 100)
+            percentage: Math.round((totalConfirmed / TOTAL_TICKETS) * 100),
+            totalVendido: totalVendido
         });
     } catch (error) {
         console.error('Error getting stats:', error);
