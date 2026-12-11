@@ -422,6 +422,7 @@ app.post('/api/buy', async (req, res) => {
         });
     } catch (error) {
         console.error('Error buying:', error);
+        console.error('Efi error body:', JSON.stringify(error.body || {}).substring(0, 500));
         if (error.status === 401) {
             return res.status(503).json({ success: false, error: 'PIX_INDISPONIVEL' });
         }
