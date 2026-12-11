@@ -159,9 +159,11 @@ async function updateProgressUI() {
     const sold = stats.sold;
     const percent = stats.percent;
     
-    document.getElementById('progressFill').style.width = percent + '%';
-    document.getElementById('progressPercent').textContent = percent + '%';
-    document.getElementById('soldCount').textContent = sold.toLocaleString('pt-BR');
+    const percentDisplay = sold > 0 ? Math.max(1, Math.round(percent)) : 0;
+    document.getElementById('progressFill').style.width = percentDisplay + '%';
+    document.getElementById('progressPercent').textContent = percentDisplay + '%';
+    const soldCountEl = document.getElementById('soldCount');
+    if (soldCountEl) soldCountEl.textContent = sold.toLocaleString('pt-BR');
     
     const totalVendido = stats.totalVendido || 0;
     const totalVendidoEl = document.getElementById('totalVendido');
