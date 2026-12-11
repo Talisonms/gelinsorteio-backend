@@ -1912,3 +1912,18 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== QR CODE PIX ===== */
+.pix-qr-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+}
+.pix-qr {
+    width: 220px;
+    height: 220px;
+    border-radius: var(--radius-lg, 12px);
+    border: 2px solid var(--border, #eee);
+    background: #fff;
+    padding: 8px;
+}
