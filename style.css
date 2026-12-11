@@ -1909,7 +1909,40 @@ body {
 
 @media (max-width: 600px) {
     .purchase-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 32px;
+    }
+    .qty-card {
+        padding: 16px 12px;
+        gap: 4px;
+    }
+    .qty-card-number {
+        font-size: 1.5rem;
+    }
+    .qty-card-label {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+    .qty-card-badge {
+        font-size: 0.6rem;
+        padding: 3px 10px;
+        top: -10px;
+    }
+    .qty-control {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    .qty-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .qty-participate {
+        padding: 14px 16px;
+        font-size: 0.9rem;
+    }
+    .qty-participate-price {
+        font-size: 1rem;
     }
 }
 
