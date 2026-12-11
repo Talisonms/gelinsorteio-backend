@@ -159,9 +159,12 @@ async function updateProgressUI() {
     const sold = stats.sold;
     const percent = stats.percent;
     
-    const percentDisplay = sold > 0 ? Math.max(1, Math.round(percent)) : 0;
+    let percentDisplay = sold > 0 ? Math.max(1, percent) : 0;
+    const percentText = (percentDisplay < 10 && percentDisplay % 1 !== 0)
+        ? percentDisplay.toFixed(1).replace('.', ',') + '%'
+        : Math.round(percentDisplay) + '%';
     document.getElementById('progressFill').style.width = percentDisplay + '%';
-    document.getElementById('progressPercent').textContent = percentDisplay + '%';
+    document.getElementById('progressPercent').textContent = percentText;
     const soldCountEl = document.getElementById('soldCount');
     if (soldCountEl) soldCountEl.textContent = sold.toLocaleString('pt-BR');
     
