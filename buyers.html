@@ -272,15 +272,15 @@
             }
 
             tbody.innerHTML = filtered.map(b => {
-                const data = new Date(b.created_at).toLocaleDateString('pt-BR');
+                const data = new Date(b.createdAt).toLocaleDateString('pt-BR');
                 const valor = 'R$ ' + b.total.toFixed(2).replace('.', ',');
                 const statusClass = 'status-' + b.status;
                 const statusLabel = b.status === 'paid' ? 'Pago' : b.status === 'pending' ? 'Pendente' : 'Cancelado';
                 const tickets = (b.tickets || []).join(', ');
 
                 return '<tr>' +
-                    '<td>' + (b.buyer_name || '-') + '</td>' +
-                    '<td>' + (b.buyer_cpf || '-') + '</td>' +
+                    '<td>' + (b.name || '-') + '</td>' +
+                    '<td>' + (b.cpf || '-') + '</td>' +
                     '<td>' + b.quantity + '</td>' +
                     '<td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="' + tickets + '">' + tickets + '</td>' +
                     '<td>' + valor + '</td>' +
@@ -295,7 +295,11 @@
         }
 
         function confirmPurchase(id) {
-            fetch(API_URL + '/api/admin/confirm?senha=' + senha + '&id=' + id, { method: 'POST' })
+            fetch(API_URL + '/api/admin/confirm', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, senha })
+            })
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
@@ -311,7 +315,11 @@
 
         function deletePurchase(id) {
             if (!confirm('Excluir esta compra?')) return;
-            fetch(API_URL + '/api/admin/delete?senha=' + senha + '&id=' + id, { method: 'POST' })
+            fetch(API_URL + '/api/admin/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, senha })
+            })
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
