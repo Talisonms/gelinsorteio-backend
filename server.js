@@ -324,7 +324,7 @@ app.get('/api/health', async (req, res) => {
 app.get('/api/debug-efi', async (req, res) => {
     try {
         const token = await getEfiToken();
-        const txid = 'debug' + Date.now().toString(36).slice(0, 20);
+        const txid = 'debug' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
         const charge = await efiRequest('PUT', '/v2/cob/' + txid, {
             chave: EFI_CHAVE_PIX,
             calendario: { expiracao: 1800 },
