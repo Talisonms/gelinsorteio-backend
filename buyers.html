@@ -269,6 +269,12 @@
             document.getElementById('statPaid').textContent = paid;
             document.getElementById('statPending').textContent = pending;
             document.getElementById('statTotal').textContent = allBuyers.length;
+            
+            const totalVendido = allBuyers
+                .filter(b => b.status === 'paid')
+                .reduce((sum, b) => sum + (b.total || 0), 0);
+            document.getElementById('statTotalVendido').textContent = 
+                totalVendido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
             if (filtered.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">Nenhum comprador encontrado</td></tr>';
