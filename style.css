@@ -522,10 +522,7 @@ body {
 
 .hero-img {
     width: 100%;
-    max-width: 480px;
-    max-height: 480px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+    max-width: 420px;
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
     position: relative;
