@@ -338,8 +338,9 @@ function showEfiPix(pix, total, tickets) {
     content.innerHTML =
         '<div class="pix-section">' +
         '<h2 class="modal-title">Pague via Pix</h2>' +
-        '<p class="modal-subtitle">Copie o codigo abaixo e cole no app do seu banco.</p>' +
+        '<p class="modal-subtitle">Escaneie o QR Code ou copie o codigo abaixo e cole no app do seu banco.</p>' +
         '<p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 8px;">Valor: <strong style="color: #FFD700;">' + totalStr + '</strong></p>' +
+        (pix.location ? '<div class="pix-qr-wrap"><img id="pixQrImg" class="pix-qr" src="' + pix.location + '" alt="QR Code Pix" width="220" height="220"></div>' : '') +
         '<textarea id="pix-copia-cola" readonly class="pix-code" rows="4">' + code + '</textarea>' +
         '<button class="btn btn-primary btn-block" style="margin-top: 12px;" onclick="copyPixCode()">Copiar codigo</button>' +
         '<p class="pix-instructions">' +
