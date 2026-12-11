@@ -350,7 +350,7 @@ app.get('/api/stats', async (req, res) => {
             sold: totalConfirmed,  // Apenas confirmados
             available: TOTAL_TICKETS - totalConfirmed,
             pendingCount: pendingSet.size,
-            percentage: Math.round((totalConfirmed / TOTAL_TICKETS) * 100),
+            percentage: Math.round((totalConfirmed / TOTAL_TICKETS) * 1000) / 10,
             totalVendido: totalVendido
         });
     } catch (error) {
