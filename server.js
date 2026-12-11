@@ -393,7 +393,8 @@ app.post('/api/buy', async (req, res) => {
         const pixData = {
             copiaEcola: charge.pixCopiaECola || null,
             txid: charge.txid || txid,
-            expiraEm: 1800
+            expiraEm: 1800,
+            location: charge.location || null
         };
 
         // Guarda como PENDENTE no banco
