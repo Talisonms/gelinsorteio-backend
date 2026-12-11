@@ -79,7 +79,8 @@ async function fetchStats() {
                     sold: data.sold,
                     total: data.totalTickets,
                     percent: data.percentage,
-                    available: data.available
+                    available: data.available,
+                    totalVendido: data.totalVendido || 0
                 };
             }
         } catch (error) {
@@ -161,6 +162,12 @@ async function updateProgressUI() {
     document.getElementById('progressFill').style.width = percent + '%';
     document.getElementById('progressPercent').textContent = percent + '%';
     document.getElementById('soldCount').textContent = sold.toLocaleString('pt-BR');
+    
+    const totalVendido = stats.totalVendido || 0;
+    const totalVendidoEl = document.getElementById('totalVendido');
+    if (totalVendidoEl) {
+        totalVendidoEl.textContent = totalVendido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
     
     // Se chegou a 100%, mostrar mensagem especial
     if (percent >= 100) {
