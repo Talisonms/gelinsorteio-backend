@@ -319,6 +319,23 @@ app.get('/api/health', async (req, res) => {
     res.json({ status: 'ok', message: 'Gelin Sorteio API', efi: efiOk, env: EFI_ENV, db: !!process.env.DATABASE_URL });
 });
 
+
+// Debug: ver o que a Efí retorna
+app.get('/api/debug-efi', async (req, res) => {
+    try {
+        const token = await getEfiToken();
+        const txid = 'debug' + Date.now().toString(36).slice(0, 20);
+        const charge = await efiRequest('PUT', '/v2/cob/' + txid, {
+            chave: EFI_CHAVE_PIX,
+            calendario: { expiracao: 1800 },
+            valor: { original: '1.00' }
+        }, { 'Authorization': 'Bearer ' + token });
+        res.json({ success: true, keys: Object.keys(charge), charge: JSON.stringify(charge).substring(0, 800) });
+    } catch (error) {
+        res.json({ success: false, error: error.message, body: JSON.stringify(error.body || {}).substring(0, 500) });
+    }
+});
+
 // Stats
 app.get('/api/stats', async (req, res) => {
     try {
