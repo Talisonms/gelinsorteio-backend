@@ -340,7 +340,7 @@ function showEfiPix(pix, total, tickets) {
         '<h2 class="modal-title">Pague via Pix</h2>' +
         '<p class="modal-subtitle">Escaneie o QR Code ou copie o codigo abaixo e cole no app do seu banco.</p>' +
         '<p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 8px;">Valor: <strong style="color: #FFD700;">' + totalStr + '</strong></p>' +
-        (pix.location ? '<div class="pix-qr-wrap"><img id="pixQrImg" class="pix-qr" src="' + pix.location + '" alt="QR Code Pix" width="220" height="220"></div>' : '') +
+        '<div class="pix-qr-wrap"><canvas id="pixQrCanvas" width="220" height="220"></canvas></div>' +
         '<textarea id="pix-copia-cola" readonly class="pix-code" rows="4">' + code + '</textarea>' +
         '<button class="btn btn-primary btn-block" style="margin-top: 12px;" onclick="copyPixCode()">Copiar codigo</button>' +
         '<p class="pix-instructions">' +
@@ -354,6 +354,18 @@ function showEfiPix(pix, total, tickets) {
         'Aguardando pagamento... (confirma automatico)' +
         '</div>' +
         '</div>';
+
+    // Gera o QR Code no canvas usando qrcode.js
+    const qrCanvas = document.getElementById('pixQrCanvas');
+    if (qrCanvas && code) {
+        QRCode.toCanvas(qrCanvas, code, {
+            width: 220,
+            margin: 2,
+            color: { dark: '#1a1a2e', light: '#ffffff' }
+        }, function (err) {
+            if (err) console.error('Erro ao gerar QR Code:', err);
+        });
+    }
 
     startPaymentPolling();
 }
