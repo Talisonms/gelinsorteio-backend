@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compradores — Gelin Sorteio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .admin-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        .admin-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        .admin-login {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .admin-login input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+        .admin-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .admin-filter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .admin-filter-btn:hover,
+        .admin-filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .admin-table th {
+            background: var(--bg-primary);
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .admin-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-paid {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+        .status-pending {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+        }
+        .status-canceled {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .admin-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .admin-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .admin-btn.danger:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .admin-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1 class="admin-title">Compradores — Gelin Sorteio</h1>
+            <p class="admin-subtitle">Gerencie os compradores e confirme pagamentos</p>
+        </div>
+
+        <div id="loginSection" class="admin-login">
+            <h2 style="margin-bottom: 20px; font-size: 1.2rem;">Digite a senha</h2>
+            <input type="password" id="senhaInput" placeholder="Senha" onkeypress="if(event.key==='Enter')login()">
+            <button class="btn btn-primary btn-block" onclick="login()">Entrar</button>
+        </div>
+
+        <div id="adminSection" style="display: none;">
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="statPaid">0</div>
+                    <div class="stat-label">Pagos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statPending">0</div>
+                    <div class="stat-label">Pendentes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+            </div>
+
+            <div class="admin-filters">
+                <button class="admin-filter-btn active" data-filter="all" onclick="setFilter('all')">Todos</button>
+                <button class="admin-filter-btn" data-filter="paid" onclick="setFilter('paid')">Pagos</button>
+                <button class="admin-filter-btn" data-filter="pending" onclick="setFilter('pending')">Pendentes</button>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Comprador</th>
+                        <th>CPF</th>
+                        <th>Qtd</th>
+                        <th>Nº dos bilhetes</th>
+                        <th>Valor</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="buyersTable">
+                    <tr>
+                        <td colspan="8" class="admin-empty">Carregando...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://gelinsorteio-backend-v2.onrender.com';
+        let senha = '';
+        let currentFilter = 'all';
+        let allBuyers = [];
+
+        function login() {
+            senha = document.getElementById('senhaInput').value;
+            fetch(API_URL + '/api/admin/buyers?senha=' + senha + '&status=all')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('loginSection').style.display = 'none';
+                        document.getElementById('adminSection').style.display = 'block';
+                        allBuyers = data.buyers || [];
+                        renderTable();
+                    } else {
+                        alert('Senha incorreta');
+                    }
+                })
+                .catch(err => alert('Erro: ' + err.message));
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('buyersTable');
+            let filtered = allBuyers;
+            if (currentFilter !== 'all') {
+                filtered = allBuyers.filter(b => b.status === currentFilter);
+            }
+
+            // atualizar stats
+            const paid = allBuyers.filter(b => b.status === 'paid').length;
+            const pending = allBuyers.filter(b => b.status === 'pending').length;
+            document.getElementById('statPaid').textContent = paid;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statTotal').textContent = allBuyers.length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">Nenhum comprador encontrado</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(b => {
+                const data = new Date(b.created_at).toLocaleDateString('pt-BR');
+                const valor = 'R$ ' + b.total.toFixed(2).replace('.', ',');
+                const statusClass = 'status-' + b.status;
+                const statusLabel = b.status === 'paid' ? 'Pago' : b.status === 'pending' ? 'Pendente' : 'Cancelado';
+                const tickets = (b.tickets || []).join(', ');
+
+                return '<tr>' +
+                    '<td>' + (b.buyer_name || '-') + '</td>' +
+                    '<td>' + (b.buyer_cpf || '-') + '</td>' +
+                    '<td>' + b.quantity + '</td>' +
+                    '<td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="' + tickets + '">' + tickets + '</td>' +
+                    '<td>' + valor + '</td>' +
+                    '<td>' + data + '</td>' +
+                    '<td><span class="status-badge ' + statusClass + '">' + statusLabel + '</span></td>' +
+                    '<td class="admin-actions">' +
+                        (b.status === 'pending' ? '<button class="admin-btn" onclick="confirmPurchase(\'' + b.id + '\')">Confirmar</button>' : '') +
+                        '<button class="admin-btn danger" onclick="deletePurchase(\'' + b.id + '\')">Excluir</button>' +
+                    '</td>' +
+                    '</tr>';
+            }).join('');
+        }
+
+        function confirmPurchase(id) {
+            fetch(API_URL + '/api/admin/confirm?senha=' + senha + '&id=' + id, { method: 'POST' })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        const buyer = allBuyers.find(b => b.id === id);
+                        if (buyer) buyer.status = 'paid';
+                        renderTable();
+                    } else {
+                        alert('Erro: ' + (data.error || 'desconhecido'));
+                    }
+                })
+                .catch(err => alert('Erro: ' + err.message));
+        }
+
+        function deletePurchase(id) {
+            if (!confirm('Excluir esta compra?')) return;
+            fetch(API_URL + '/api/admin/delete?senha=' + senha + '&id=' + id, { method: 'POST' })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        allBuyers = allBuyers.filter(b => b.id !== id);
+                        renderTable();
+                    } else {
+                        alert('Erro: ' + (data.error || 'desconhecido'));
+                    }
+                })
+                .catch(err => alert('Erro: ' + err.message));
+        }
+    </script>
+</body>
+</html>
